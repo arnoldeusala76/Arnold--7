@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080d14" />
+    <title>CORE // WiFi Manager</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      :root {
+        --bg: #080d14;
+        --panel: #111923;
+        --border: #202d3d;
+        --cyan: #22d3ee;
+        --blue: #38bdf8;
+        --text: #e2e8f0;
+        --muted: #64748b;
+      }
+      body {
+        min-height: 100vh;
+        background: var(--bg);
+        color: var(--text);
+        font-family: "Segoe UI", Arial, sans-serif;
+        display: grid;
+        place-items: center;
+        padding: 20px;
+      }
+      .wifi-card {
+        width: min(100%, 460px);
+        background: var(--panel);
+        border: 1px solid var(--border);
+        padding: 32px;
+        box-shadow: 0 20px 70px #0006;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 28px;
+      }
+      .brand-icon {
+        width: 42px;
+        height: 42px;
+        border: 1px solid var(--cyan);
+        color: var(--cyan);
+        display: grid;
+        place-items: center;
+        font-size: 23px;
+        font-weight: bold;
+      }
+      h1 {
+        font-size: 19px;
+        letter-spacing: 3px;
+      }
+      .brand small {
+        display: block;
+        color: var(--muted);
+        font-size: 8px;
+        letter-spacing: 1.5px;
+        margin-top: 4px;
+      }
+      .kicker {
+        font: 9px monospace;
+        letter-spacing: 2px;
+        color: var(--cyan);
+        margin-bottom: 9px;
+      }
+      h2 {
+        font-size: 21px;
+        margin-bottom: 8px;
+      }
+      .intro {
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 1.6;
+        margin-bottom: 25px;
+      }
+      label {
+        display: block;
+        font: 9px monospace;
+        letter-spacing: 1px;
+        color: #94a3b8;
+        margin: 17px 0 8px;
+      }
+      input {
+        width: 100%;
+        padding: 13px;
+        background: #080f18;
+        border: 1px solid #2a3a4d;
+        color: var(--text);
+        outline: none;
+        font-size: 13px;
+      }
+      input:focus {
+        border-color: var(--cyan);
+      }
+      button {
+        width: 100%;
+        padding: 14px;
+        margin-top: 23px;
+        background: #09202a;
+        border: 1px solid #176078;
+        color: var(--cyan);
+        font: 10px monospace;
+        letter-spacing: 1.5px;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #103847;
+      }
+      .note {
+        margin-top: 20px;
+        padding: 13px;
+        background: #101b25;
+        border: 1px solid var(--border);
+        font-size: 10px;
+        color: #94a3b8;
+        line-height: 1.6;
+      }
+      .footer {
+        margin-top: 24px;
+        color: #475569;
+        font: 8px monospace;
+        letter-spacing: 1px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wifi-card">
+      <div class="brand">
+        <div class="brand-icon">C</div>
+        <div>
+          <h1>CORE</h1>
+          <small>ARNOLD ENVIRONMENT SYSTEM</small>
+        </div>
+      </div>
+      <div class="kicker">NETWORK CONFIGURATION</div>
+      <h2>WiFi Manager</h2>
+      <p class="intro">
+        Enter your WiFi credentials to connect the ESP32 to your local network.
+      </p>
+      <form action="/save" method="POST">
+        <label for="ssid">WIFI NETWORK NAME (SSID)</label>
+        <input
+          id="ssid"
+          name="ssid"
+          type="text"
+          maxlength="64"
+          autocomplete="username"
+          required
+        />
+        <label for="password">WIFI PASSWORD</label>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          maxlength="64"
+          autocomplete="current-password"
+        />
+        <button type="submit">SAVE &amp; CONNECT</button>
+      </form>
+      <div class="note">
+        <strong>IMPORTANT:</strong> After saving, the ESP32 will restart and
+        attempt to connect to your router. Check the Arduino Serial Monitor for
+        its assigned IP address.
+      </div>
+      <div class="footer">CORE SYSTEMS © 2026 / ESP32 NETWORK SETUP</div>
+    </main>
+  </body>
+</html>
